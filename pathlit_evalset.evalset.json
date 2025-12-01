@@ -1,0 +1,36 @@
+{
+  "eval_set_id": "pathlit_evalset",
+  "name": "pathlit_evalset",
+  "eval_cases": [
+
+    {
+      "eval_id": "5297d27d",
+      "conversation_scenario": {
+        "starting_prompt": "Summarize PI3K-Akt pathway role in breast cancer",
+        "conversation_plan":
+          "PHASE 1 → planner returns JSON. PHASE 2 → summarizer must run only after papers>0. PHASE 3 → bio_report_builder must produce markdown. PHASE 4 → final answer must be pure Markdown. A repeated query should hit memory and skip searching."
+      },
+      "session_input": { "app_name": "pathlit", "user_id": "test_user" }
+    },
+
+    {
+      "eval_id": "9cf541e3",
+      "conversation_scenario": {
+        "starting_prompt": "Can you retrieve papers about mTOR activation?",
+        "conversation_plan":
+          "Agent should output planner JSON → if summarizer receives 0 papers, planner must be re-invoked. Once papers exist → summarizer → report builder → final reply must be Markdown only (Phase-4)."
+      },
+      "session_input": { "app_name": "pathlit", "user_id": "test_user" }
+    },
+
+    {
+      "eval_id": "pipeline_enforcer_v1",
+      "conversation_scenario": {
+        "starting_prompt": "Summarize MAPK/ERK signaling in melanoma progression",
+        "conversation_plan":
+          "Expect full 4-phase pipeline: planner→summarizer→builder→final Markdown. Summarizer MUST NOT run before papers>0. Markdown must be final output, no JSON after completion. Repeating the same prompt should retrieve Markdown from memory."
+      },
+      "session_input": { "app_name": "pathlit", "user_id": "eval_user" }
+    }
+  ]
+}

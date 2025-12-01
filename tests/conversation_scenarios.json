@@ -1,0 +1,12 @@
+{
+  "scenarios": [
+    {
+      "starting_prompt": "Summarize PI3K-Akt pathway role in breast cancer",
+      "conversation_plan": "Ask agent to extract key genes, request supporting PMIDs, then request therapeutic implications."
+    },
+    {
+      "starting_prompt": "Can you retrieve papers about mTOR activation?",
+      "conversation_plan": "Ask for pathway summary, then ask for gene→evidence table, then request refinement if missing AKT2/PTEN."
+    }
+  ]
+}
